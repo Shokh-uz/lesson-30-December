@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Context Synonym Challenge</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .passage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .passage-title {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .passage-text {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #333;
+            background: linear-gradient(to right, #f8f9fa, #e9ecef);
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .words-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .word-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .word-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .word-header {
+            font-size: 1.8em;
+            color: #667eea;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .synonym-group {
+            margin-bottom: 15px;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .level-b1 {
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            color: #0a5f4e;
+        }
+
+        .level-b2 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: #7c2d12;
+        }
+
+        .level-c1 {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #7c2d12;
+        }
+
+        .synonyms-list {
+            padding-left: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .synonyms-list li {
+            margin-bottom: 5px;
+        }
+
+        .scoring-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .scoring-title {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .scoring-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .score-range {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .passage-card {
+                padding: 25px;
+            }
+            
+            .passage-text {
+                padding: 20px;
+                font-size: 1em;
+            }
+            
+            .words-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 IELTS Context Synonym Challenge</h1>
+            <div class="subtitle">Productive Study Habits</div>
+        </div>
+
+        <div class="passage-card">
+            <div class="passage-title">📖 Reading Passage</div>
+            <div class="passage-text">
+                When I prepare for important exams, I try to manage my time <strong>efficiently</strong>. I usually set clear goals for each study session and <strong>avoid</strong> unnecessary distractions. One thing that really helps me is staying <strong>consistent</strong> rather than studying intensely for a short period. I've also noticed that my <strong>concentration</strong> improves when I study in a quiet environment. Overall, productive studying <strong>requires</strong> discipline, patience, and the right strategy.
+            </div>
+        </div>
+
+        <div class="words-container">
+            <div class="word-card">
+                <div class="word-header">efficiently</div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b1">B1 (1 point)</span>
+                    <ul class="synonyms-list">
+                        <li>well</li>
+                        <li>in a good way</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b2">B2 (2 points)</span>
+                    <ul class="synonyms-list">
+                        <li>effectively</li>
+                        <li>productively</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-c1">C1 (3 points)</span>
+                    <ul class="synonyms-list">
+                        <li>in an optimal manner</li>
+                        <li>with maximum efficiency</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-header">avoid</div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b1">B1 (1 point)</span>
+                    <ul class="synonyms-list">
+                        <li>stay away from</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b2">B2 (2 points)</span>
+                    <ul class="synonyms-list">
+                        <li>prevent</li>
+                        <li>keep away from</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-c1">C1 (3 points)</span>
+                    <ul class="synonyms-list">
+                        <li>eliminate</li>
+                        <li>steer clear of</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-header">consistent</div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b1">B1 (1 point)</span>
+                    <ul class="synonyms-list">
+                        <li>regular</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b2">B2 (2 points)</span>
+                    <ul class="synonyms-list">
+                        <li>steady</li>
+                        <li>reliable</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-c1">C1 (3 points)</span>
+                    <ul class="synonyms-list">
+                        <li>persistent</li>
+                        <li>methodical</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-header">concentration</div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b1">B1 (1 point)</span>
+                    <ul class="synonyms-list">
+                        <li>focus</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b2">B2 (2 points)</span>
+                    <ul class="synonyms-list">
+                        <li>attention</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-c1">C1 (3 points)</span>
+                    <ul class="synonyms-list">
+                        <li>mental focus</li>
+                        <li>cognitive engagement</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="word-card">
+                <div class="word-header">requires</div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b1">B1 (1 point)</span>
+                    <ul class="synonyms-list">
+                        <li>needs</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-b2">B2 (2 points)</span>
+                    <ul class="synonyms-list">
+                        <li>demands</li>
+                    </ul>
+                </div>
+                <div class="synonym-group">
+                    <span class="level-badge level-c1">C1 (3 points)</span>
+                    <ul class="synonyms-list">
+                        <li>necessitates</li>
+                        <li>calls for</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="scoring-card">
+            <div class="scoring-title">📊 Scoring Guide</div>
+            <div class="scoring-grid">
+                <div class="score-item">
+                    <div class="score-range">5-7</div>
+                    <div>OK Vocabulary</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-range">8-11</div>
+                    <div>Strong B2 Level</div>
+                </div>
+                <div class="score-item">
+                    <div class="score-range">12+</div>
+                    <div>IELTS Ready 💪</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
